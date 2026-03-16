@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Corporate Trust & Technical Authority: Ce design system incarne la fiabilité institutionnelle et l'expertise technique pour une entreprise de continuité d'activité (PCA/PRA). L'approche visuelle combine la rigueur des services financiers avec la précision de l'ingénierie système.
+   - Neo-Professional Minimalism: Surfaces épurées avec hiérarchie claire, privilégiant la lisibilité des informations critiques. Pas de fioritures, chaque élément sert un objectif fonctionnel.
+   - Physicality with Subtle Depth: Utilisation discrète de rim-light et d'ombres douces pour créer une sensation de solidité et de structure, évoquant la robustesse des systèmes de secours.
+
+2. TYPOGRAPHY:
+   - Inter (Primary Sans): Choisi pour sa neutralité professionnelle et son excellente lisibilité en contexte corporate. Ses proportions géométriques évoquent la précision technique tout en restant accessible. Parfait pour les contenus réglementaires et les descriptions de services.
+   - IBM Plex Sans (Secondary): Apporte une touche d'autorité technique, idéal pour les titres et les sections métier. Son héritage IBM renforce la crédibilité technologique.
+   - JetBrains Mono: Utilisé pour les références techniques (ISO 27001, CRBF, architectures système), les acronymes (DMIA, MCO, PDCA) et les spécifications techniques.
+
+3. COLOR SYSTEM:
+   - Brand Primary (Hue 220): Bleu profond évoquant la sécurité, la confiance et la stabilité institutionnelle. Ce bleu corporate est universellement associé à la fiabilité des services financiers et techniques.
+   - Mapping: --brand → --primary (CTA, liens), --accent (highlights métier), --ring (focus states)
+   - Secondary (Hue 200): Bleu-gris technique pour les surfaces secondaires, évoquant l'infrastructure IT
+   - Success (Hue 150): Vert sobre pour les validations de conformité et les tests réussis
+   - Warning (Hue 45): Orange professionnel pour les alertes de continuité
+   - Destructive (Hue 10): Rouge contrôlé pour les risques critiques et les interruptions
+   - Muted tones: Gris neutres pour la documentation technique et les cadres réglementaires
+
+4. USAGE GUIDE:
+   - Layout: Full-width hero avec container centré (max-w-7xl) pour le contenu. Sections alternées avec backgrounds subtils pour distinguer PCA/PRA/Réglementaire.
+   - Cards: Bento-style pour les services, avec borders subtiles et hover states discrets (rim-light effect).
+   - Effects: backdrop-blur minimal sur les overlays, ombres douces pour la profondeur, pas de glassmorphism excessif.
+   - Hierarchy: Titres en Inter Bold, corps en Inter Regular, specs techniques en JetBrains Mono.
+   - Accessibility: Contraste WCAG AAA pour tous les textes critiques (réglementaire, juridique).
+   - French Typography: Espaces insécables avant les signes de ponctuation doubles (: ; ! ?).
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Inter, 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.99 0.002 220);
+  --foreground: oklch(0.15 0.01 220);
+  --card: oklch(0.98 0.003 220);
+  --card-foreground: oklch(0.18 0.01 220);
+  --popover: oklch(0.99 0.002 220);
+  --popover-foreground: oklch(0.15 0.01 220);
+  --primary: oklch(0.45 0.15 220);
+  --primary-foreground: oklch(0.98 0.003 220);
+  --secondary: oklch(0.92 0.01 200);
+  --secondary-foreground: oklch(0.25 0.02 220);
+  --muted: oklch(0.95 0.005 220);
+  --muted-foreground: oklch(0.48 0.01 220);
+  --accent: oklch(0.50 0.12 220);
+  --accent-foreground: oklch(0.98 0.003 220);
+  --destructive: oklch(0.55 0.20 10);
+  --destructive-foreground: oklch(0.98 0.003 10);
+  --border: oklch(0.88 0.008 220);
+  --input: oklch(0.88 0.008 220);
+  --ring: oklch(0.45 0.15 220);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.50 0.15 220);
+  --chart-2: oklch(0.55 0.12 200);
+  --chart-3: oklch(0.60 0.10 150);
+  --chart-4: oklch(0.52 0.14 45);
+  --chart-5: oklch(0.48 0.08 280);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.97 0.003 220);
+  --sidebar-foreground: oklch(0.25 0.02 220);
+  --sidebar-primary: oklch(0.45 0.15 220);
+  --sidebar-primary-foreground: oklch(0.98 0.003 220);
+  --sidebar-accent: oklch(0.92 0.01 200);
+  --sidebar-accent-foreground: oklch(0.25 0.02 220);
+  --sidebar-border: oklch(0.90 0.008 220);
+  --sidebar-ring: oklch(0.45 0.15 220);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 220);
+  --foreground: oklch(0.92 0.005 220);
+  --card: oklch(0.15 0.012 220);
+  --card-foreground: oklch(0.90 0.005 220);
+  --popover: oklch(0.13 0.01 220);
+  --popover-foreground: oklch(0.92 0.005 220);
+  --primary: oklch(0.62 0.18 220);
+  --primary-foreground: oklch(0.12 0.01 220);
+  --secondary: oklch(0.22 0.02 200);
+  --secondary-foreground: oklch(0.88 0.005 220);
+  --muted: oklch(0.20 0.015 220);
+  --muted-foreground: oklch(0.62 0.01 220);
+  --accent: oklch(0.58 0.16 220);
+  --accent-foreground: oklch(0.12 0.01 220);
+  --destructive: oklch(0.60 0.22 10);
+  --destructive-foreground: oklch(0.95 0.005 10);
+  --border: oklch(0.28 0.02 220);
+  --input: oklch(0.28 0.02 220);
+  --ring: oklch(0.62 0.18 220);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.65 0.18 220);
+  --chart-2: oklch(0.62 0.15 200);
+  --chart-3: oklch(0.68 0.14 150);
+  --chart-4: oklch(0.64 0.16 45);
+  --chart-5: oklch(0.60 0.12 280);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.012 220);
+  --sidebar-foreground: oklch(0.88 0.005 220);
+  --sidebar-primary: oklch(0.62 0.18 220);
+  --sidebar-primary-foreground: oklch(0.12 0.01 220);
+  --sidebar-accent: oklch(0.22 0.02 200);
+  --sidebar-accent-foreground: oklch(0.88 0.005 220);
+  --sidebar-border: oklch(0.25 0.02 220);
+  --sidebar-ring: oklch(0.62 0.18 220);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
